@@ -1,0 +1,113 @@
+[gd_scene load_steps=13 format=3 uid="uid://bcrrx2uixdb4q"]
+
+[ext_resource type="Script" uid="uid://ceqcilcvuyt4l" path="res://growingplantsgrown.gd" id="1_dwkhg"]
+[ext_resource type="Texture2D" uid="uid://drg4p41ufsndk" path="res://Farm RPG FREE 16x16 - Tiny Asset Pack/farmingTilesheetComplete.png" id="2_p73di"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwkhg"]
+atlas = ExtResource("2_p73di")
+region = Rect2(64, 112, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1q5sf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwkhg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p73di"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p73di"]
+atlas = ExtResource("2_p73di")
+region = Rect2(176, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vgj6"]
+atlas = ExtResource("2_p73di")
+region = Rect2(160, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f2ef"]
+atlas = ExtResource("2_p73di")
+region = Rect2(144, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0bnd"]
+atlas = ExtResource("2_p73di")
+region = Rect2(128, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlfwg"]
+atlas = ExtResource("2_p73di")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hprw2"]
+atlas = ExtResource("2_p73di")
+region = Rect2(96, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n7n3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p73di")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vgj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f2ef")
+}],
+"loop": true,
+"name": &"carrotr",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"no",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0bnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlfwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hprw2")
+}],
+"loop": true,
+"name": &"onion",
+"speed": 0.0
+}]
+
+[node name="growingplantsgrown" type="StaticBody2D"]
+script = ExtResource("1_dwkhg")
+
+[node name="grow" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1q5sf")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_p73di")
+
+[node name="plantgrowng" type="AnimatedSprite2D" parent="."]
+position = Vector2(2.3841858e-07, -2.9999995)
+scale = Vector2(0.625, 0.625)
+sprite_frames = SubResource("SpriteFrames_n7n3y")
+animation = &"no"
+
+[node name="growcarrottime" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="growoniontime" type="Timer" parent="."]
+wait_time = 5.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="timeout" from="growcarrottime" to="." method="_on_growcarrottime_timeout"]
+[connection signal="timeout" from="growoniontime" to="." method="_on_growoniontime_timeout"]
